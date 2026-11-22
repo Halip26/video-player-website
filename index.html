@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamVibe | Multi-Source Video Player</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- header & input url -->
+    <header class="navbar">
+      <div class="logo">Stream<span>Vibe</span></div>
+      <form id="url-form" class="url-bar">
+        <input
+          type="url"
+          id="video-url-input"
+          placeholder="Tempel link YouTube, Vimeo, atau file .mp4 di sini..."
+          required
+        />
+        <button type="submit">Putar Video</button>
+      </form>
+    </header>
+
+    <!-- kontainer utama -->
+    <main class="container">
+      <!-- area pemutar video -->
+      <section class="player-section">
+        <div class="video-wrapper" id="video-wrapper">
+          <!-- iframe atau tag video akan dirender di sini oleh js -->
+        </div>
+        <div class="video-details">
+          <span class="badge" id="source-badge">YouTube</span>
+          <h1 id="video-title">Memuat judul video...</h1>
+          <p id="video-desc">Deskripsi video akan muncul di sini.</p>
+        </div>
+      </section>
+
+      <!-- sidebar daftar putar (playlist) -->
+      <aside class="playlist-section">
+        <h2>Daftar Putar</h2>
+        <div class="playlist-items" id="playlist-container">
+          <!-- daftar video dari js -->
+        </div>
+      </aside>
+    </main>
+
+    <!-- footer -->
+    <footer>
+      <p>
+        &copy; <span id="year"></span> StreamVibe. Created with 🎧 + 💻 By
+        <a href="https://halip26.github.io" target="_blank" class="footer-link"
+          >Halip26</a
+        >
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
