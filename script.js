@@ -1,34 +1,63 @@
 // daftar video bawaan (campuran youtube dan file mp4 langsung)
+// default playlist with multiple free-license sources
 const playlistData = [
   {
+    title: "Avengers: Doomsday | Final Trailer | In Theaters December 18",
+    url: "https://youtu.be/Wb8Tq_HD4E8",
+    thumbnail:
+      "https://i.ytimg.com/vi/Wb8Tq_HD4E8/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAnHkzDvAj8vwUqja9BWCvXbnEesw",
+    desc: "Avengers: Doomsday adalah film pahlawan super terbaru dari Marvel Studios yang dijadwalkan tayang di bioskop Indonesia mulai 16 Desember 2026 (dua hari lebih awal dari jadwal rilis Amerika Serikat pada 18 Desember 2026). Film ini menjadi salah satu rilisan terbesar di Fase Enam Marvel Cinematic Universe (MCU) sekaligus sekuel langsung menuju Avengers: Secret Wars (2027).",
+  },
+  {
+    title: "NOAH - Yang Terdalam (Official Music Video)",
+    url: "noah-yang-terdalam.mp4",
+    thumbnail: "https://i.ytimg.com/vi/CNbmVEEW-mA/maxresdefault.jpg",
+    desc: "NOAH me-remake salah satu video klipnya berjudul “Yang Terdalam”. Video klip ini dirilis oleh Peterpan tahun 2003 silam. Klip ini adalah remake, dibuat ulang di lokasi yang sama (Jakarta) dengan jalan cerita yang sama persis dengan video klip pendahulunya. Diperankan oleh Iqbaal Ramadhan, Difki Khalif dan Rheno Poetiray. Mereka berperan layaknya seperti para personil saat membintangi video klip 'Yang Terdalam' terdahulu.",
+  },
+  {
     title: "Interstellar - Main Theme (Hans Zimmer)",
-    url: "https://www.youtube.com/watch?v=UDVtMYqUAyw",
+    url: "https://www.youtube.com/embed/zSWdZVtXT7E",
     thumbnail: "https://img.youtube.com/vi/UDVtMYqUAyw/mqdefault.jpg",
-    desc: "Komposisi musik ikonik dari film fiksi ilmiah Interstellar karya Hans Zimmer.",
+    desc: "Iconic sci-fi soundtrack composed by Hans Zimmer.",
   },
   {
-    title: "Big Buck Bunny (Direct MP4 Source)",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-    thumbnail:
-      "https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217",
-    desc: "Contoh pemutaran video langsung berformat .mp4 menggunakan tag HTML5 <video> bawaan browser.",
+    title: "Inception - Official Trailer",
+    url: "https://www.youtube.com/watch?v=YoHD9XEInc0",
+    thumbnail: "https://img.youtube.com/vi/YoHD9XEInc0/mqdefault.jpg",
+    desc: "A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea.",
   },
   {
-    title: "Lo-Fi Hip Hop Radio - Beats to Code",
-    url: "https://youtu.be/jfKfPfyJRdk",
-    thumbnail: "https://img.youtube.com/vi/jfKfPfyJRdk/mqdefault.jpg",
-    desc: "Musik santai untuk menemani sesi ngoding atau belajar.",
+    title: "Dune: Part Two - Official Trailer",
+    url: "https://www.youtube.com/watch?v=Way9Dexny3w",
+    thumbnail: "https://img.youtube.com/vi/Way9Dexny3w/mqdefault.jpg",
+    desc: "Paul Atreides unites with Chani and the Fremen while on a warpath of revenge against the conspirators who destroyed his family.",
   },
   {
-    title: "For Bigger Blazes (Direct MP4 Source)",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-    thumbnail:
-      "https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=400&q=80",
-    desc: "Video sampel resolusi tinggi dari sumber penyimpanan eksternal langsung.",
+    title: "Oppenheimer - Official Trailer",
+    url: "https://www.youtube.com/watch?v=uYPbbksJxIg",
+    thumbnail: "https://img.youtube.com/vi/uYPbbksJxIg/mqdefault.jpg",
+    desc: "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+  },
+  {
+    title: "The Batman - Main Trailer",
+    url: "https://www.youtube.com/watch?v=mqqft2x_Aa4",
+    thumbnail: "https://img.youtube.com/vi/mqqft2x_Aa4/mqdefault.jpg",
+    desc: "When a sadistic serial killer begins murdering key political figures in Gotham, Batman is forced to investigate the city's hidden corruption.",
+  },
+  {
+    title: "Spider-Man: Across the Spider-Verse - Official Trailer",
+    url: "https://www.youtube.com/watch?v=cqGjhVJWtEg",
+    thumbnail: "https://img.youtube.com/vi/cqGjhVJWtEg/mqdefault.jpg",
+    desc: "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People charged with protecting its very existence.",
+  },
+  {
+    title: "Good Will Hunting - Official Trailer",
+    url: "https://www.youtube.com/watch?v=PaZVjZEFkRs",
+    thumbnail: "https://img.youtube.com/vi/PaZVjZEFkRs/mqdefault.jpg",
+    desc: "Will Hunting, a janitor at M.I.T., has a gift for mathematics, but needs help from a psychologist to find direction in his life.",
   },
 ];
-
-// inisialisasi elemen dom
+// select dom elements
 const videoWrapper = document.getElementById("video-wrapper");
 const videoTitle = document.getElementById("video-title");
 const videoDesc = document.getElementById("video-desc");
@@ -36,8 +65,26 @@ const sourceBadge = document.getElementById("source-badge");
 const playlistContainer = document.getElementById("playlist-container");
 const urlForm = document.getElementById("url-form");
 const urlInput = document.getElementById("video-url-input");
+const themeToggleBtn = document.getElementById("theme-toggle");
 
-// fungsi mendeteksi jenis sumber video dan mengekstrak id
+// theme toggle logic with localstorage persistence
+function initTheme() {
+  const savedTheme = localStorage.getItem("streamvibe-theme");
+  if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+    themeToggleBtn.textContent = "🌙 Dark";
+  }
+}
+
+themeToggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("light-mode");
+  const isLight = document.body.classList.contains("light-mode");
+
+  themeToggleBtn.textContent = isLight ? "🌙 Dark" : "☀️ Light";
+  localStorage.setItem("streamvibe-theme", isLight ? "light" : "dark");
+});
+
+// detect video platform and extract embed url
 function parseVideoSource(url) {
   // cek pola url youtube (watch?v=, youtu.be/, embed/, shorts/)
   const ytRegex =
@@ -65,11 +112,12 @@ function parseVideoSource(url) {
   // anggap sebagai direct video file (.mp4, .webm, dll)
   return {
     type: "Direct Video",
+    isIframe: false,
     embedUrl: url,
   };
 }
 
-// fungsi memuat video ke dalam player
+// load selected video into the player
 function loadVideo(videoObj) {
   const parsed = parseVideoSource(videoObj.url);
 
@@ -78,8 +126,7 @@ function loadVideo(videoObj) {
   videoTitle.textContent = videoObj.title;
   videoDesc.textContent = videoObj.desc;
 
-  // render iframe untuk youtube/vimeo atau tag <video> untuk file langsung
-  if (parsed.type === "YouTube" || parsed.type === "Vimeo") {
+  if (parsed.isIframe) {
     videoWrapper.innerHTML = `
       <iframe 
         src="${parsed.embedUrl}" 
@@ -89,9 +136,9 @@ function loadVideo(videoObj) {
     `;
   } else {
     videoWrapper.innerHTML = `
-      <video controls autoplay>
+      <video controls>
         <source src="${parsed.embedUrl}" type="video/mp4" />
-        Browser Anda tidak mendukung pemutar video HTML5.
+        Your browser does not support the HTML5 video tag.
       </video>
     `;
   }
