@@ -86,30 +86,54 @@ themeToggleBtn.addEventListener("click", () => {
 
 // detect video platform and extract embed url
 function parseVideoSource(url) {
-  // cek pola url youtube (watch?v=, youtu.be/, embed/, shorts/)
+  // youtube
   const ytRegex =
     /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
   const ytMatch = url.match(ytRegex);
-
   if (ytMatch && ytMatch[1]) {
     return {
       type: "YouTube",
+      isIframe: true,
       embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`,
     };
   }
 
-  // cek pola url vimeo
+  // vimeo
   const vimeoRegex = /vimeo\.com\/(?:video\/)?(\d+)/;
   const vimeoMatch = url.match(vimeoRegex);
 
   if (vimeoMatch && vimeoMatch[1]) {
     return {
       type: "Vimeo",
+      isIframe: true,
       embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`,
     };
   }
 
-  // anggap sebagai direct video file (.mp4, .webm, dll)
+  // internet archive
+  const archiveRegex = /archive\.org\/(?:details|embed)\/([^\/?#&]+)/;
+  const archiveMatch = url.match(archiveRegex);
+  if (archiveMatch && archiveMatch[1]) {
+    return {
+      type: "Internet Archive",
+      isIframe: true,
+      embedUrl: `https://archive.org/embed/${archiveMatch[1]}?autoplay=1`,
+    };
+  }
+
+  // dailymotion
+  const dmRegex =
+    /(?:dailymotion\.com\/(?:video|embed\/video)\/|dai\.ly\/)([a-zA-Z0-9]+)/;
+  const dmMatch = url.match(dmRegex);
+  if (dmMatch && dmMatch[1]) {
+    return {
+      type: "Dailymotion",
+      isIframe: true,
+      embedUrl: `https://www.dailymotion.com/embed/video/${dmMatch[1]}?autoplay=1`,
+    };
+  }
+
+  // fallback to direct video file
   return {
     type: "Direct Video",
     isIframe: false,
@@ -144,7 +168,7 @@ function loadVideo(videoObj) {
   }
 }
 
-// fungsi merender daftar putar di sidebar
+// render playlist cards in sidebar
 function renderPlaylist() {
   playlistContainer.innerHTML = "";
 
@@ -175,7 +199,7 @@ function renderPlaylist() {
   });
 }
 
-// tangani input url kustom dari pengguna
+// handle custom url form submission
 urlForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const customUrl = urlInput.value.trim();
@@ -187,18 +211,19 @@ urlForm.addEventListener("submit", (e) => {
       .forEach((el) => el.classList.remove("active"));
 
     loadVideo({
-      title: "Video Eksternal Kustom",
+      title: "Custom External Video",
       url: customUrl,
-      desc: `Memutar video dari tautan: ${customUrl}`,
+      desc: `Streaming from: ${customUrl}`,
     });
 
     urlInput.value = "";
   }
 });
 
-// atur tahun dinamis di footer
+// set dynamic year for footer
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// jalankan saat halaman pertama kali dibuka
+// initialize theme and player on load
+initTheme();
 renderPlaylist();
 loadVideo(playlistData[0]);
