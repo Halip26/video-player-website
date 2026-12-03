@@ -12,18 +12,22 @@
     />
   </head>
   <body>
-    <!-- header & input url -->
+    <!-- header, input url & theme toggle -->
     <header class="navbar">
       <div class="logo">Halip<span>Video</span>Player</div>
       <form id="url-form" class="url-bar">
         <input
           type="url"
           id="video-url-input"
-          placeholder="Tempel link YouTube, Vimeo, atau file .mp4 di sini..."
+          placeholder="Tempel link YouTube, Vimeo, Archive, atau .mp4..."
           required
         />
-        <button type="submit">Putar Video</button>
+        <button type="submit">Putar</button>
       </form>
+
+      <button id="theme-toggle" class="theme-btn" aria-label="Ganti Tema">
+        ☀️ Light
+      </button>
     </header>
 
     <!-- kontainer utama -->
@@ -31,7 +35,7 @@
       <!-- area pemutar video -->
       <section class="player-section">
         <div class="video-wrapper" id="video-wrapper">
-          <!-- iframe atau tag video akan dirender di sini oleh js -->
+          <!-- iframe atau tag video dirender oleh js -->
         </div>
         <div class="video-details">
           <span class="badge" id="source-badge">YouTube</span>
@@ -40,7 +44,7 @@
         </div>
       </section>
 
-      <!-- sidebar daftar putar (playlist) -->
+      <!-- sidebar daftar putar -->
       <aside class="playlist-section">
         <h2>Daftar Putar</h2>
         <div class="playlist-items" id="playlist-container">
