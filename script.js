@@ -101,7 +101,6 @@ function parseVideoSource(url) {
   // vimeo
   const vimeoRegex = /vimeo\.com\/(?:video\/)?(\d+)/;
   const vimeoMatch = url.match(vimeoRegex);
-
   if (vimeoMatch && vimeoMatch[1]) {
     return {
       type: "Vimeo",
@@ -145,7 +144,6 @@ function parseVideoSource(url) {
 function loadVideo(videoObj) {
   const parsed = parseVideoSource(videoObj.url);
 
-  // perbarui teks detail dan badge sumber
   sourceBadge.textContent = parsed.type;
   videoTitle.textContent = videoObj.title;
   videoDesc.textContent = videoObj.desc;
@@ -187,7 +185,6 @@ function renderPlaylist() {
     `;
 
     card.addEventListener("click", () => {
-      // hapus kelas active dari semua kartu lalu tambahkan ke yang diklik
       document
         .querySelectorAll(".playlist-card")
         .forEach((el) => el.classList.remove("active"));
@@ -205,7 +202,6 @@ urlForm.addEventListener("submit", (e) => {
   const customUrl = urlInput.value.trim();
 
   if (customUrl) {
-    // nonaktifkan highlight playlist saat memutar link eksternal
     document
       .querySelectorAll(".playlist-card")
       .forEach((el) => el.classList.remove("active"));
